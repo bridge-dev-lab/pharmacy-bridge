@@ -1,0 +1,26 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Translation Test v0.2</title><style>body{font:16px system-ui;background:#edf2f7;color:#172638;margin:0;padding:18px}main{max-width:680px;margin:auto}section{background:white;border:1px solid #cbd5e1;border-radius:16px;padding:18px;margin:14px 0}textarea,select,button{font:inherit;padding:12px;border-radius:8px;border:1px solid #94a3b8;box-sizing:border-box}textarea,select{width:100%;margin:8px 0}button{background:#175a9e;color:white;margin:5px 3px 5px 0}button:disabled{opacity:.5}pre{white-space:pre-wrap;overflow-wrap:anywhere}small{color:#526477}</style><main><h1>Translation Test v0.2</h1><p>Pharmacy Bridge｜原因調査版</p><section><label>翻訳方向<select id="direction"><option value="ja-en">日本語 → 英語</option><option value="en-ja">英語 → 日本語</option></select></label><label>原文<textarea id="source" rows="4">この薬は食後に服用してください。</textarea></label><button id="example">例文を入力</button><button id="run">翻訳する</button><p id="status" role="status">待機中</p><small>初回は外部配信元からライブラリとモデルを取得します。通信量・メモリ使用量は未検証です。実際の患者情報は入力しないでください。</small></section><section><h2>翻訳結果</h2><pre id="output">—</pre><p id="timing"></p></section><section><h2>詳細ログ</h2><pre id="log" aria-live="polite"></pre></section><section><h2>実験記録</h2><button id="save">JSON保存</button><pre id="history"></pre></section></main><script type="module">
+const $=id=>document.getElementById(id);
+const model='Xenova/nllb-200-distilled-600M', library='https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2';
+const examples={'ja-en':'この薬は食後に服用してください。','en-ja':'Can I take this medicine with food?'};
+let engine=null, records=[], busy=false;
+$('example').onclick=()=>{$('source').value=examples[$('direction').value]};
+$('direction').onchange=$('example').onclick;
+$('run').onclick=async()=>{
+ if(busy)return; const input=$('source').value.trim(),direction=$('direction').value;if(!input)return;
+ busy=true;for(const id of ['run','direction','example','source'])$(id).disabled=true;
+ $('output').textContent='—';$('timing').textContent='';$('log').textContent='';
+ const start=performance.now(), record={date:new Date().toISOString(),model,library,direction,input,events:[]};let stage='初期化',loadMs=0;
+ const log=(message,detail={})=>{const event={seconds:Math.round(performance.now()-start)/1000,message,...detail};record.events.push(event);$('log').textContent+=`${event.seconds.toFixed(3)} 秒 ${message}\n`;};
+ const originalFetch=globalThis.fetch; const lastProgress=new Map();
+ // Observe requests without changing their options or consuming their bodies.
+ globalThis.fetch=async function(...args){const url=typeof args[0]==='string'?args[0]:args[0]?.url||String(args[0]);log('取得要求 '+url,{url});try{const response=await originalFetch.apply(this,args);log(`HTTP ${response.status} ${response.url||url}`,{url,status:response.status,responseUrl:response.url});return response;}catch(e){log('取得失敗 '+url+' : '+String(e),{url,error:String(e)});throw e;}};
+ try{
+ if(!engine){const t=performance.now();stage='ライブラリ読み込み';$('status').textContent=stage;log(stage+' '+library);const {pipeline}=await import(library);log('ライブラリ読み込み成功');
+ stage='モデル取得・初期化';$('status').textContent=stage;log(stage+' '+model);
+ engine=await pipeline('translation',model,{quantized:true,progress_callback:p=>{const file=p.file||p.name||'';if(p.status==='progress'){const percent=Math.floor((p.progress||0)/10)*10;$('status').textContent=`取得中 ${file} ${Math.round(p.progress||0)}%`;if(lastProgress.get(file)===percent)return;lastProgress.set(file,percent);}log(`モデル: ${p.status} ${file}${p.status==='progress'?' '+Math.round(p.progress||0)+'%':''}`,{progress:{status:p.status,file,loaded:p.loaded,total:p.total,progress:p.progress}});}});loadMs=performance.now()-t;log('モデル初期化成功');}
+ stage='翻訳処理';$('status').textContent=stage;log(stage);const t=performance.now();const result=await engine(input,{src_lang:direction==='ja-en'?'jpn_Jpan':'eng_Latn',tgt_lang:direction==='ja-en'?'eng_Latn':'jpn_Jpan',max_new_tokens:128});record.translation=result[0].translation_text;record.translationMs=performance.now()-t;record.loadMs=loadMs;$('output').textContent=record.translation;$('timing').textContent=`翻訳処理 ${(record.translationMs/1000).toFixed(2)} 秒／初期読み込み ${(loadMs/1000).toFixed(2)} 秒`;$('status').textContent='完了';log('翻訳成功');
+ }catch(e){record.stage=stage;record.error=String(e);record.stack=e?.stack||'';log('エラー発生段階: '+stage+' / '+record.error);$('status').textContent=stage+'で失敗: '+record.error;engine=null;}
+ finally{globalThis.fetch=originalFetch;records.push(record);$('history').textContent=records.map((r,i)=>`#${i+1} ${r.direction}\n${r.input}\n${r.translation??(r.stage+': '+r.error)}`).reverse().join('\n\n');busy=false;for(const id of ['run','direction','example','source'])$(id).disabled=false;}
+};
+$('save').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify({version:'0.2',userAgent:navigator.userAgent,records},null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='translation-test-v0.2-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+</script></html>
