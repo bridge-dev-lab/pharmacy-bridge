@@ -1,0 +1,114 @@
+{
+  "version": "1.0",
+  "direction": "en-ja",
+  "name": "初期動作検証用",
+  "items": [
+    {
+      "id": "PB-EN-001",
+      "source": "Please wait a moment.",
+      "reference": "少々お待ちください。",
+      "category": "一般会話",
+      "priority": "C",
+      "checkpoints": [
+        "待つ"
+      ]
+    },
+    {
+      "id": "PB-EN-002",
+      "source": "We will take your prescription.",
+      "reference": "処方箋をお預かりします。",
+      "category": "受付",
+      "priority": "B",
+      "checkpoints": [
+        "処方箋"
+      ]
+    },
+    {
+      "id": "PB-EN-003",
+      "source": "Are you allergic to any medicines?",
+      "reference": "薬のアレルギーはありますか？",
+      "category": "問診",
+      "priority": "S",
+      "checkpoints": [
+        "薬のアレルギー",
+        "質問"
+      ]
+    },
+    {
+      "id": "PB-EN-004",
+      "source": "Take one tablet three times a day after meals.",
+      "reference": "1回1錠、1日3回、食後に服用してください。",
+      "category": "服薬指導",
+      "priority": "S",
+      "checkpoints": [
+        "1回1錠",
+        "1日3回",
+        "食後"
+      ]
+    },
+    {
+      "id": "PB-EN-005",
+      "source": "Take it 30 minutes before breakfast.",
+      "reference": "朝食の30分前に服用してください。",
+      "category": "服薬指導",
+      "priority": "S",
+      "checkpoints": [
+        "30分前",
+        "朝食"
+      ]
+    },
+    {
+      "id": "PB-EN-006",
+      "source": "Do not drive after taking this medicine.",
+      "reference": "服用後は車を運転しないでください。",
+      "category": "注意事項",
+      "priority": "S",
+      "checkpoints": [
+        "服用後",
+        "運転禁止"
+      ]
+    },
+    {
+      "id": "PB-EN-007",
+      "source": "You may feel drowsy.",
+      "reference": "眠気が出ることがあります。",
+      "category": "副作用",
+      "priority": "A",
+      "checkpoints": [
+        "眠気",
+        "可能性"
+      ]
+    },
+    {
+      "id": "PB-EN-008",
+      "source": "Your total is 1,250 yen.",
+      "reference": "お会計は1,250円です。",
+      "category": "会計",
+      "priority": "B",
+      "checkpoints": [
+        "1250円"
+      ]
+    },
+    {
+      "id": "PB-EN-009",
+      "source": "What should I do if I forget to take my medicine?",
+      "reference": "薬を飲み忘れた場合はどうすればいいですか？",
+      "category": "患者の質問",
+      "priority": "A",
+      "checkpoints": [
+        "飲み忘れ",
+        "質問"
+      ]
+    },
+    {
+      "id": "PB-EN-010",
+      "source": "Thank you.",
+      "reference": "ありがとうございます。",
+      "category": "一般会話",
+      "priority": "C",
+      "checkpoints": [
+        "感謝"
+      ]
+    }
+  ]
+}
