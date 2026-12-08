@@ -1,0 +1,246 @@
+
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pharmacy Bridge Development Lab</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f8;color:#203449;font:16px/1.65 system-ui,sans-serif}
+header{background:#173b60;color:white;padding:32px 20px}
+header div,main{max-width:900px;margin:auto}
+h1{font-size:clamp(25px,5vw,38px);line-height:1.2;margin:8px 0}
+header p{margin:0;color:#d7e5f3}
+main{padding:24px 16px 40px}
+h2{font-size:20px;margin:28px 0 12px}
+.entry{display:flex;align-items:center;justify-content:space-between;gap:16px;background:white;border:1px solid #d8e1e9;border-radius:12px;padding:18px;margin:10px 0}
+.entry h3{font-size:17px;margin:0}
+.entry p{margin:4px 0;font-size:14px;color:#4b6074}
+.status{font-size:13px;color:#526678}
+.open{display:inline-block;background:#195b97;color:white;text-decoration:none;border-radius:8px;padding:12px 18px;white-space:nowrap;font-weight:600}
+.open:hover{background:#124572}
+a:focus-visible{outline:3px solid #d28a25;outline-offset:3px}
+.note{background:#fff;border-left:4px solid #8099b1;padding:14px 16px;font-size:14px}
+footer{font-size:13px;color:#526678;margin-top:30px}
+footer a{color:#195b97}
+@media(max-width:420px){
+.entry{padding:14px;gap:10px}
+.open{padding:10px 12px}
+}
+</style>
+</head>
+
+<body>
+<header>
+<div>
+<p>DEVELOPMENT LAB · Ver.1.0</p>
+<h1>Pharmacy Bridge</h1>
+<p>多言語薬局コミュニケーション支援アプリ｜開発ポータル</p>
+</div>
+</header>
+
+<main>
+<p>実験したいアプリを選択してください。</p>
+<div class="note">個人の学習・研究用プロトタイプです。実際の患者情報は入力しないでください。</div>
+
+<section>
+<h2>01　音声認識 · Whisper</h2>
+
+<article class="entry">
+<div>
+<h3>Whisper Test Ver.0.2</h3>
+<p>tiny / base / small モデル比較</p>
+<div class="status">実機検証済み・端末による速度差あり</div>
+</div>
+<a class="open" href="Whisper_Test_v0.2.html">開く</a>
+</article>
+
+<article class="entry">
+<div>
+<h3>Whisper Test Ver.0.1</h3>
+<p>基本動作・日本語と英語の認識</p>
+<div class="status">実機検証済み・認識精度に課題</div>
+</div>
+<a class="open" href="Whisper_Test_v0.1.html">開く</a>
+</article>
+</section>
+
+<section>
+<h2>02　音声認識 · Web Speech API</h2>
+
+<article class="entry">
+<div>
+<h3>Web Speech API Test Ver.0.2</h3>
+<p>安定性検証・詳細ログ</p>
+<div class="status">iPhoneのマイク終了問題が再現</div>
+</div>
+<a class="open" href="Web_Speech_Test_v0.2.html">開く</a>
+</article>
+
+<article class="entry">
+<div>
+<h3>Web Speech API Test Ver.0.1</h3>
+<p>基本動作・認識時間の計測</p>
+<div class="status">Androidで認識成功・iPhoneに課題</div>
+</div>
+<a class="open" href="Web_Speech_Test_v0.1.html">開く</a>
+</article>
+
+<p class="note">iPhoneでのWeb Speech APIの追加実験は保留中です。マイク使用表示が残る場合は実験ページを閉じてください。</p>
+</section>
+
+<section>
+<h2>03　翻訳エンジン</h2>
+
+<article class="entry">
+<div>
+<h3>Translation Test Ver.0.6</h3>
+<p>Transformers.js 3.8.1・WASM・q8 互換性検証</p>
+<div class="status">Windows・iPhone・Androidで双方向翻訳成功・翻訳品質に課題</div>
+</div>
+<a class="open" href="Translation_Test_v0.6.html">開く</a>
+</article>
+
+<article class="entry">
+<div>
+<h3>Translation Test Ver.0.5</h3>
+<p>英→日代替モデルの動作・翻訳品質検証</p>
+<div class="status">Windowsでモデル初期化失敗・翻訳未実施</div>
+</div>
+<a class="open" href="Translation_Test_v0.5.html">開く</a>
+</article>
+
+<article class="entry">
+<div>
+<h3>Translation Test Ver.0.4</h3>
+<p>OPUS-MT軽量翻訳モデル・日本語と英語の双方向翻訳</p>
+<div class="status">Windowsで双方向処理成功・英→日の品質に課題</div>
+</div>
+<a class="open" href="Translation_Test_v0.4.html">開く</a>
+</article>
+
+<article class="entry">
+<div>
+<h3>Translation Test Ver.0.3</h3>
+<p>OPUS-MT軽量翻訳モデル・日本語から英語</p>
+<div class="status">Windows・iPhone・Androidで翻訳成功</div>
+</div>
+<a class="open" href="Translation_Test_v0.3.html">開く</a>
+</article>
+
+<article class="entry">
+<div>
+<h3>Translation Test Ver.0.2</h3>
+<p>NLLB翻訳モデル・取得状況と詳細ログ</p>
+<div class="status">Windowsで翻訳成功・iPhoneとAndroidに課題</div>
+</div>
+<a class="open" href="Translation_Test_v0.2.html">開く</a>
+</article>
+
+<article class="entry">
+<div>
+<h3>Translation Test Ver.0.1</h3>
+<p>NLLB翻訳モデルの基本動作検証</p>
+<div class="status">データ取得エラー・原因調査中</div>
+</div>
+<a class="open" href="Translation_Test_v0.1.html">開く</a>
+</article>
+</section>
+
+<section>
+<h2>04　翻訳品質評価</h2>
+<article class="entry">
+<div>
+<h3>Translation Quality Test Ver.0.1</h3>
+<p>個別・一括翻訳、評価用例文集、実験記録の自動保存</p>
+<div class="status">初期版・実機未検証</div>
+</div>
+<a class="open" href="Translation_Quality_Test_v0.1.html">開く</a>
+</article>
+</section>
+
+<section>
+<h2>05　医薬品データベース連携</h2>
+<article class="entry">
+<div>
+<h3>Drug-Aware Translation Test Ver.0.1</h3>
+<p>openFDAデータ読み込み・翻訳補助辞書生成・専門用語の照合</p>
+<div class="status">Windowsで基本動作確認済み・翻訳モデル未接続</div>
+</div>
+<a class="open" href="Drug_Aware_Translation_Test_v0.1.html">開く</a>
+</article>
+</section>
+
+<section>
+<h2>06　端末間連携</h2>
+<article class="entry">
+<div>
+<h3>Realtime Communication Test Ver.0.6</h3>
+<p>音声入力・認識結果の確認と修正（No.73）</p>
+<div class="status">実機検証待ち</div>
+</div>
+<a class="open" href="Realtime_Communication_Test_v0.6.html">開く</a>
+</article>
+
+<article class="entry">
+<div>
+<h3>Realtime Communication Test Ver.0.5</h3>
+<p>会話の中断・再開・完全終了（No.72）</p>
+<div class="status">Windows＋iPhone・Androidで動作確認済み</div>
+</div>
+<a class="open" href="Realtime_Communication_Test_v0.5.html">開く</a>
+</article>
+
+<article class="entry">
+<div>
+<h3>Realtime Communication Test Ver.0.4</h3>
+<p>患者側の会話履歴保存・復元・削除（No.71）</p>
+<div class="status">iPhone・Androidで動作確認済み</div>
+</div>
+<a class="open" href="Realtime_Communication_Test_v0.4.html">開く</a>
+</article>
+
+<article class="entry">
+<div>
+<h3>Realtime Communication Test Ver.0.3</h3>
+<p>日本時間表示・コピー・TXT共有（No.70）</p>
+<div class="status">実機検証済み・Androidの履歴保持に課題</div>
+</div>
+<a class="open" href="Realtime_Communication_Test_v0.3.html">開く</a>
+</article>
+
+<article class="entry">
+<div>
+<h3>Realtime Communication Test Ver.0.2</h3>
+<p>会話履歴・TXT保存・共有（No.69）</p>
+<div class="status">Windows＋iPhoneで動作確認済み</div>
+</div>
+<a class="open" href="Realtime_Communication_Test_v0.2.html">開く</a>
+</article>
+
+<article class="entry">
+<div>
+<h3>Realtime Communication Test Ver.0.1</h3>
+<p>双方向文字通信・セッション終了（No.68）</p>
+<div class="status">Windows＋iPhone・Androidで基本動作確認済み</div>
+</div>
+<a class="open" href="Realtime_Communication_Test_v0.1.html">開く</a>
+</article>
+<article class="entry">
+<div>
+<h3>QR Patient Handoff Test Ver.0.1</h3>
+<p>QRコードによる患者画面・言語情報の引き継ぎ（No.67）</p>
+<div class="status">初期版・実機検証待ち</div>
+</div>
+<a class="open" href="QR_Patient_Handoff_Test_v0.1.html">開く</a>
+</article>
+</section>
+
+<footer>
+更新日：2026年12月8日 · Portal Ver.1.0<br>
+<a href="https://github.com/bridge-dev-lab/pharmacy-bridge">GitHub リポジトリ</a>
+</footer>
+</main>
+</body>
+</html>
